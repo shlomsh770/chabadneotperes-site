@@ -53,6 +53,15 @@ nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;display:inline-block}
 nav a:hover{background:var(--navy-2);text-decoration:underline}
 
+/* banner */
+.banner{position:relative;background:var(--navy);height:clamp(240px,58vh,600px);overflow:hidden}
+.banner .slides{position:absolute;inset:0}
+.banner .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.banner .slide.on{opacity:1}
+.banner-ctl{position:absolute;bottom:14px;inset-inline-start:14px;display:flex;gap:8px}
+.banner-ctl button{font:inherit;font-weight:700;background:rgba(11,20,48,.78);color:#fff;border:2px solid #fff;border-radius:999px;min-height:44px;min-width:44px;padding:6px 16px;cursor:pointer}
+.banner-ctl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--navy)!important}
 /* hero */
 .hero{color:#fff;background:linear-gradient(180deg,rgba(11,20,48,.55),rgba(11,20,48,.88)),url(images/menorah.jpg) center/cover no-repeat,var(--navy);padding:72px 0 64px;text-align:center}
 .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.15;margin:0 0 8px}
@@ -156,6 +165,25 @@ footer .yechi{margin-top:14px;color:var(--gold);font-weight:700}
 </header>
 
 <main id="main">
+  <section class="banner" aria-label="תמונות מהפעילות" aria-roledescription="מצגת">
+    <div class="slides">
+      <img class="slide on" src="images/menorah.jpg" alt="חנוכייה גדולה מוארת בכחול בכיכר נאות פרס.">
+      <img class="slide" src="images/gallery/simchat-beit-hashoeva.jpg" alt="ילדים והורים מתופפים על דליים צהובים ברחבה בפארק." loading="lazy">
+      <img class="slide" src="images/gallery/tefillin-stand.jpg" alt="אוהדים מניחים תפילין תחת אוהל של חב״ד לפני משחק." loading="lazy">
+      <img class="slide" src="images/shifra-puah.jpg" alt="שולחן ערוך עם ארוחות בוקר ארוזות ליולדות." loading="lazy">
+      <img class="slide" src="images/gallery/lag-baomer.jpg" alt="קהל גדול של משפחות מול הבמה בל״ג בעומר." loading="lazy">
+      <img class="slide" src="images/gallery/dinner-hall.jpg" alt="רבנים ואורחים מוחאים כפיים באולם מואר." loading="lazy">
+      <img class="slide" src="images/gallery/purim-stadium.jpg" alt="משפחות במסיבת פורים ליד האצטדיון." loading="lazy">
+      <img class="slide" src="images/torah-class.jpg" alt="הרב ומשתתפים לומדים יחד סביב שולחן." loading="lazy">
+      <img class="slide" src="images/gallery/tanya-maccabi.jpg" alt="הרב שלומי עם ספר התניא שהודפס במועדון מכבי חיפה." loading="lazy">
+      <img class="slide" src="images/gallery/dinner-stage.jpg" alt="הרב שלומי נואם בערב ״מייסדים באהבה״." loading="lazy">
+    </div>
+    <div class="banner-ctl">
+      <button type="button" id="sl-prev" aria-label="התמונה הקודמת">›</button>
+      <button type="button" id="sl-toggle">עצירת התמונות</button>
+      <button type="button" id="sl-next" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </section>
   <div class="hero">
     <div class="wrap">
       <h1>בית חב״ד נאות פרס</h1>
@@ -386,6 +414,21 @@ footer .yechi{margin-top:14px;color:var(--gold);font-weight:700}
     let x0=null;
     lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
     lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx>0?i+1:i-1);x0=null;});
+  }
+}
+</script>
+<script>
+{
+  const sl=[...document.querySelectorAll('.banner .slide')],tg=document.getElementById('sl-toggle');
+  if(sl.length>1&&tg){
+    let k=0,t=null;
+    const go=n=>{sl[k].classList.remove('on');k=(n+sl.length)%sl.length;sl[k].classList.add('on');const nx=sl[(k+1)%sl.length];if(nx.loading==='lazy')nx.loading='eager';};
+    const play=()=>{stop();t=setInterval(()=>go(k+1),5000);tg.textContent='עצירת התמונות';};
+    const stop=()=>{if(t)clearInterval(t);t=null;tg.textContent='הפעלת התמונות';};
+    tg.addEventListener('click',()=>t?stop():play());
+    document.getElementById('sl-next').addEventListener('click',()=>go(k+1));
+    document.getElementById('sl-prev').addEventListener('click',()=>go(k-1));
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();else play();
   }
 }
 </script>
