@@ -134,7 +134,9 @@ footer p{margin:4px 0}
 #lb button{font:inherit;font-weight:700;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
 #lb button:hover{background:#ffffff22}
 #lb button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.rebbe img{border-radius:14px}
+.rebbe img{border-radius:14px;width:100%;height:auto}
+.rebbe-col{display:grid;gap:20px}
+.rebbe-col .rebbe{margin:0}
 .rebbe figcaption{color:var(--muted);font-size:16px;margin-top:6px}
 footer .yechi{margin-top:14px;color:var(--gold);font-weight:700}
 .kicker{font-size:22px;font-weight:700;color:var(--gold);margin:0 0 12px}
@@ -318,7 +320,10 @@ footer .yechi{margin-top:14px;color:var(--gold);font-weight:700}
 
   <section id="about" aria-labelledby="about-title">
     <div class="wrap about-split">
-      <figure class="rebbe"><img src="images/gallery/rebbe.jpg" width="900" height="599" alt="הרבי מלך המשיח מחלק שטר לילדה."><figcaption>המשלח – הרבי מליובאוויטש מלך המשיח</figcaption></figure>
+      <div class="rebbe-col">
+        <figure class="rebbe"><img src="images/gallery/rebbe-smiling.jpg" width="495" height="619" alt="הרבי מלך המשיח מחייך, בכובע שחור ובזקן לבן."><figcaption>המשלח – הרבי מליובאוויטש מלך המשיח</figcaption></figure>
+        <figure class="rebbe"><img src="images/gallery/rebbe.jpg" width="900" height="599" loading="lazy" alt="הרבי מלך המשיח מחלק שטר לילדה."><figcaption>הרבי מלך המשיח</figcaption></figure>
+      </div>
       <div class="prose">
       <h2 id="about-title">נעים להכיר – <em>בית חב״ד נאות פרס</em></h2>
       <p>בית חב״ד נאות פרס פועל בשכונת נאות פרס בחיפה מאז שנת 2019, בהובלת הרב שלומי ומרים קופצ׳יק.</p>
